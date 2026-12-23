@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Lets plain `pytest` (as used in CI) import app/, eval/ and scripts/ from the repo root.
+pythonpath = ["."]
+testpaths = ["tests"]

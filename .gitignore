@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/docs/*
+!data/docs/.gitkeep
+data/chunks.jsonl
+qdrant_storage/
+data/chunks_*.jsonl
+eval/ragas_results.json
+frontend/node_modules/
+frontend/dist/
+.coverage

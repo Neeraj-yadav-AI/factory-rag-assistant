@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic-settings>=2.2
+openai>=1.30
+qdrant-client>=1.10
+pypdf>=4.2
+pdfplumber>=0.11
+rank-bm25>=0.2.2

@@ -1,0 +1,8 @@
+# Extra settings for a server: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  qdrant:
+    restart: unless-stopped
+  api:
+    restart: unless-stopped
+  frontend:
+    restart: unless-stopped

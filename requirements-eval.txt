@@ -1,0 +1,4 @@
+# Only for eval/run_ragas.py. Kept separate because it pulls in many packages.
+# Use a virtual environment of its own, so it cannot change the versions the app runs with.
+-r requirements.txt
+ragas>=0.4.4

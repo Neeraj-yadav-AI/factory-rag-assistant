@@ -1,0 +1,34 @@
+# All ports are bound to 127.0.0.1: neither the API nor Qdrant has a login, and Docker bypasses ufw rules.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0  # pinned, keep in step with qdrant-client
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage  # named volume: bind mounts from Windows are unreliable for Qdrant
+
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # Ollama runs on the host machine, not in a container
+      OLLAMA_BASE_URL: http://host.docker.internal:11434/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - qdrant
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
+volumes:
+  qdrant_data:

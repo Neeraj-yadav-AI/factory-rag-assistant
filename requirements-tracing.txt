@@ -1,0 +1,2 @@
+# Only needed with LANGFUSE_ENABLED=true
+langfuse>=5.3
