@@ -243,9 +243,7 @@ factory-rag-assistant/
 - [ ] OCR for scanned PDFs
 - [ ] Authentication and per-team document collections
 
-## What I learned
 
-_Write 3–5 honest points here after building it, for example why hybrid search beat vector search on part numbers._
 
 ## License
 
