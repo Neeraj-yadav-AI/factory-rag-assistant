@@ -13,3 +13,4 @@ eval/ragas_results.json
 frontend/node_modules/
 frontend/dist/
 .coverage
+docs/*.mp4

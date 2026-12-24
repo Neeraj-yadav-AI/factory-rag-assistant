@@ -4,9 +4,9 @@ A question-answering assistant for manufacturing documentation. Engineers ask qu
 
 It runs fully on-premise with a local LLM (Ollama), or with OpenAI, by changing one setting.
 
-<!-- Record the chat UI, save it as docs/demo.gif, then replace the next line with: ![Demo](docs/demo.gif)
-     If you speed up the waiting time, say so in the caption. -->
-> Demo: _GIF coming soon_
+![Demo: a question about steam traps, the answer, and the source passage it cites](docs/demo.gif)
+
+_Recorded on a laptop without a graphics card. The waiting time is shortened: the answer started after about 70 seconds._
 
 ## Why this project
 
