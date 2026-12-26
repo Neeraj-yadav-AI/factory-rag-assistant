@@ -233,9 +233,37 @@ elsewhere, while the wrong SRAM value looks believable.
 **Were the citations right?** Not always. The answers about the Compute Module 5 supply and the pump impeller were correct,
 but cited a passage that does not contain the number. This is why the UI shows the passage behind each citation.
 
-**What could be tried next?** First measure hits by passage instead of by page, so the metric shows this problem. Then try
-sending the neighbouring passages of each hit to the model. That could fix the first two cases, but it makes the prompt
-longer and the answers slower. Neither has been tested.
+**What could be tried next?** Sending the neighbouring passages of each hit to the model. That could fix the first two cases,
+but it makes the prompt longer and the answers slower. It has not been tested.
 
 **How reliable is this number?** It is one run with 25 questions, so one question is worth 4 percentage points. The motor
 question timed out after 400 seconds and was asked again; the second try took 935 seconds, with little free memory.
+
+## Measuring by passage
+
+**Why a second metric?** The answer check showed that the right page is not enough: the passage must contain the answer. So
+`eval/run_eval.py` now reports both. Hybrid search finds a correct page for 23 questions, but a passage with the answer for 21.
+
+**How does the script know that a passage contains the answer?** Each question in `eval/questions.jsonl` has an `evidence`
+list: short phrases copied from the PDFs, such as "Flash 2 kB SRAM". A passage counts if it comes from a correct page and
+contains one of them. There are several phrases when the pages word the fact differently, or when it is in a table row.
+Spaces, upper case and the kind of dash are ignored, because PDFs are not consistent in these.
+
+**Why phrases and not a language model as judge?** Phrases are fast, free and give the same result every time. The weakness:
+a passage that states the fact in other words, or on a page that is not listed, is counted as a miss.
+
+| Setup | By page | By passage | MRR by passage |
+|---|---|---|---|
+| Vector | 23/25 | 18/25 | 0.591 |
+| Hybrid | 23/25 | 21/25 | 0.597 |
+| Hybrid + reranker | 23/25 | 21/25 | 0.695 |
+
+**Is hybrid search better after all?** By page, hybrid looked no better than vector search, and its MRR was lower. By
+passage it finds three more answers. The page metric had hidden this. It is still only 25 questions, so more are needed to
+be sure.
+
+**Does the metric explain the wrong answers?** Yes. The four questions hybrid search misses by passage are exactly the four
+that the app did not answer correctly.
+
+**Why is the reranker still off?** It finds the same number of answers. It puts them nearer the top, but it needs PyTorch and
+makes every question slower, and the model reads all five passages anyway.
